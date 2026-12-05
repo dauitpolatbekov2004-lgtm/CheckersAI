@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkers AI</title>
+<style>
+body{background:#20242b;color:white;text-align:center;font-family:Arial}
+#board{display:grid;grid-template-columns:repeat(8,1fr);max-width:360px;margin:20px auto}
+.cell{aspect-ratio:1;background:#eee;display:grid;place-items:center;font-size:30px}
+.cell.dark{background:#795548}
+button{padding:12px;margin:5px}
+</style>
+</head>
+<body>
+<h2>Checkers AI</h2>
+<p>8×8 шашка доскаси</p>
+<div id="board"></div>
+<p id="info">Доска тайёр</p>
+<button onclick="reset()">Қайта бошлаш</button>
+<script>
+const board=document.getElementById('board');
+function reset(){
+ board.innerHTML='';
+ for(let r=0;r<8;r++){
+  for(let c=0;c<8;c++){
+   let d=document.createElement('div');
+   d.className='cell '+((r+c)%2?'dark':'');
+   if((r+c)%2 && r<3)d.textContent='⚫';
+   if((r+c)%2 && r>4)d.textContent='🔴';
+   board.appendChild(d);
+  }
+ }
+ document.getElementById('info').textContent='Доска тайёр';
+}
+reset();
+</script>
+</body>
+</html>
